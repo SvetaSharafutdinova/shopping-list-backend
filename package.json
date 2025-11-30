@@ -1,0 +1,14 @@
+{
+  "name": "shopping-list-backend",
+  "version": "1.0.0",
+  "main": "src/app.js",
+  "license": "ISC",
+  "scripts": {
+    "start": "node src/app.js",
+    "build": "echo \"No build step configured for backend\""
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "cors": "^2.8.5"
+  }
+}
