@@ -1,22 +1,39 @@
-const express = require("express");
-const cors = require("cors");
-const { profileMiddleware } = require("./utils/auth");
-const shoppingListRoutes = require("./routes/shoppingListRoutes");
-const itemRoutes = require("./routes/itemRoutes");
-const membershipRoutes = require("./routes/membershipRoutes");
+import express from "express";
+import shoppingListRoutes from "./routes/shoppingListRoutes.js";
+import memberRoutes from "./routes/memberRoutes.js";
+import itemRoutes from "./routes/itemRoutes.js";
+import cors from "cors";
+import dotenv from "dotenv";
+import connectMongo from "./config/mongo.js";
+
+dotenv.config();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(profileMiddleware);
-
 app.use("/shoppingList", shoppingListRoutes);
+app.use("/member", memberRoutes);
 app.use("/item", itemRoutes);
-app.use("/membership", membershipRoutes);
+
+
+
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, () => {
-  console.log(`Shopping List backend listening on http://localhost:${PORT}`);
+async function start() {
+  await connectMongo(process.env.MONGO_URI);
+
+  app.listen(PORT, () => {
+    console.log(`Shopping List backend listening on http://localhost:${PORT}`);
+  });
+}
+
+start().catch((e) => {
+  console.error(e);
+  process.exit(1);
 });
