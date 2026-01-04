@@ -2,10 +2,11 @@
   "name": "shopping-list-backend",
   "version": "1.0.0",
   "type": "module",
-  "main": "src/app.js",
+  "main": "src/server.js",
   "license": "ISC",
   "scripts": {
-    "start": "node src/app.js",
+    "start": "node src/server.js",
+    "test": "NODE_ENV=test node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "build": "echo \"No build step configured for backend\""
   },
   "dependencies": {
@@ -13,5 +14,9 @@
     "dotenv": "^17.2.3",
     "express": "^4.21.1",
     "mongoose": "^9.0.2"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "supertest": "^7.1.4"
   }
 }
